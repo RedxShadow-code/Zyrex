@@ -1,0 +1,6 @@
+{
+  "name": "ZYREX — Soul Reaper Archive",
+  "description": "ZYREX — a Bleach-inspired personal anime portfolio and developer archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #05070a;
+  --color-ink-2: #0c1118;
+  --color-paper: #edf6fa;
+  --color-muted: #8997a3;
+  --color-reishi-blue: #65c7ff;
+  --color-reishi-cyan: #b9efff;
+  --color-reishi-red: #d9414f;
+  --color-reishi-violet: #8e7cff;
+
+  --font-display: "Cinzel", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+
+  --animate-boot-load: load 1.1s ease forwards;
+  --animate-page-in: pageIn 0.25s ease;
+  --animate-bankai-flash: bankaiFlash 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-bankai-ring: bankaiRing 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-bankai-slash: bankaiSlash 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-bankai-slash-secondary: bankaiSlashSecondary 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+  --animate-bankai-stamp: bankaiStamp 1.18s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  --animate-bankai-shake: bankaiShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-seal-fade: sealFade 0.65s ease forwards;
+}
+
+:root {
+  --bg-base: #040609;
+  --paper: #edf6fa;
+  --accent: #65c7ff;
+  --accent-bright: #eafaff;
+  --accent-soft: #a8c3d0;
+  --accent-hover-bg: rgba(101, 199, 255, 0.1);
+  --accent-hover-border: rgba(101, 199, 255, 0.55);
+  --accent-card-border: rgba(101, 199, 255, 0.42);
+  --accent-glow: rgba(101, 199, 255, 0.12);
+  --accent-glow-soft: rgba(101, 199, 255, 0.1);
+  --accent-chip-bg: rgba(101, 199, 255, 0.035);
+  --accent-chip-border: rgba(101, 199, 255, 0.18);
+  --line: rgba(183, 237, 255, 0.16);
+  --line-soft: rgba(183, 237, 255, 0.13);
+  --line-faint: rgba(183, 237, 255, 0.1);
+  --nav-border: rgba(183, 237, 255, 0.12);
+  --nav-bg: rgba(7, 10, 15, 0.58);
+  --hero-bg: linear-gradient(135deg, rgba(8, 11, 17, 0.9), rgba(7, 10, 15, 0.58));
+  --card-bg: linear-gradient(150deg, rgba(14, 18, 25, 0.88), rgba(7, 9, 14, 0.68));
+  --card-bg-hover: linear-gradient(150deg, rgba(17, 24, 32, 0.94), rgba(7, 9, 14, 0.75));
+  --service-bg: linear-gradient(150deg, rgba(14, 18, 25, 0.9), rgba(7, 9, 14, 0.72));
+  --panel-bg: rgba(8, 11, 16, 0.8);
+  --stat-bg: rgba(9, 12, 17, 0.82);
+  --quote-bg: linear-gradient(90deg, rgba(4, 7, 11, 0.92), rgba(4, 7, 11, 0.64)), url("https://bleach-anime.com/assets/img/special/gallery/main_01.jpg");
+  --trait-bg: linear-gradient(160deg, rgba(5, 9, 14, 0.95), rgba(9, 16, 24, 0.92));
+  --pfp-ring: linear-gradient(145deg, #65c7ff, #1b2631 45%, #d9414f);
+  --btn-primary-bg: #dcebf1;
+  --btn-primary-text: #071017;
+  --status-color: #7ee7b0;
+  --status-glow: 0 0 12px #7ee7b0;
+  --selection-bg: #65c7ff;
+  --selection-text: #031019;
+  --scrollbar-thumb: #344b59;
+  --hero-art-filter: none;
+  --char-filter: none;
+}
+
+:root[data-theme="bankai"] {
+  --bg-base: #030002;
+  --paper: #fff0f2;
+  --accent: #ff2442;
+  --accent-bright: #ffe6ea;
+  --accent-soft: #ff99a8;
+  --accent-hover-bg: rgba(255, 30, 56, 0.16);
+  --accent-hover-border: rgba(255, 36, 66, 0.72);
+  --accent-card-border: rgba(255, 36, 66, 0.56);
+  --accent-glow: rgba(255, 22, 52, 0.22);
+  --accent-glow-soft: rgba(255, 22, 52, 0.16);
+  --accent-chip-bg: rgba(255, 24, 52, 0.08);
+  --accent-chip-border: rgba(255, 42, 70, 0.34);
+  --line: rgba(255, 68, 92, 0.26);
+  --line-soft: rgba(255, 58, 84, 0.22);
+  --line-faint: rgba(255, 58, 84, 0.16);
+  --nav-border: rgba(255, 60, 88, 0.22);
+  --nav-bg: rgba(14, 2, 5, 0.72);
+  --hero-bg: linear-gradient(135deg, rgba(20, 2, 6, 0.93), rgba(8, 1, 3, 0.72));
+  --card-bg: linear-gradient(150deg, rgba(26, 4, 9, 0.9), rgba(8, 1, 3, 0.78));
+  --card-bg-hover: linear-gradient(150deg, rgba(40, 6, 13, 0.95), rgba(11, 2, 5, 0.84));
+  --service-bg: linear-gradient(150deg, rgba(26, 4, 9, 0.92), rgba(8, 1, 3, 0.8));
+  --panel-bg: rgba(16, 2, 5, 0.86);
+  --stat-bg: rgba(14, 2, 5, 0.88);
+  --quote-bg: linear-gradient(90deg, rgba(14, 0, 3, 0.94), rgba(38, 4, 10, 0.62)), url("https://bleach-anime.com/assets/img/special/gallery/main_01.jpg");
+  --trait-bg: linear-gradient(160deg, rgba(18, 2, 5, 0.96), rgba(38, 4, 12, 0.93));
+  --pfp-ring: linear-gradient(145deg, #ff1e38, #120004 48%, #7a0014);
+  --btn-primary-bg: #ff1e38;
+  --btn-primary-text: #fff5f6;
+  --status-color: #ff2a44;
+  --status-glow: 0 0 14px #ff1e38, 0 0 28px rgba(255, 30, 56, 0.6);
+  --selection-bg: #ff1e38;
+  --selection-text: #fff5f6;
+  --scrollbar-thumb: #7a1424;
+  --hero-art-filter: saturate(1.25) contrast(1.18) sepia(0.35) hue-rotate(-38deg);
+  --char-filter: saturate(0.92) contrast(1.15) brightness(0.86);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--paper);
+    font-family: var(--font-sans);
+    background: var(--bg-base);
+    transition: background-color 0.55s ease, color 0.45s ease;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.95), rgba(4, 7, 12, 0.68) 44%, rgba(4, 7, 12, 0.9)),
+      linear-gradient(180deg, rgba(3, 5, 9, 0.08), rgba(3, 5, 9, 0.82)),
+      url("https://bleach-anime.com/assets/img/special/gallery/main_07.jpg") center/cover;
+    transform: translateZ(0);
+    transition: filter 0.65s ease, opacity 0.65s ease;
+  }
+
+  :root[data-theme="bankai"] body::before {
+    filter: grayscale(0.55) sepia(0.6) hue-rotate(-48deg) saturate(2.35) brightness(0.42) contrast(1.25);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(101, 199, 255, 0.12), transparent 28%),
+      radial-gradient(circle at 15% 82%, rgba(142, 124, 255, 0.08), transparent 30%),
+      linear-gradient(115deg, transparent 0 48%, rgba(217, 65, 79, 0.035) 48.2% 48.5%, transparent 48.7%);
+    transition: background 0.65s ease;
+  }
+
+  :root[data-theme="bankai"] body::after {
+    background:
+      radial-gradient(circle at 78% 18%, rgba(255, 22, 52, 0.24), transparent 34%),
+      radial-gradient(circle at 16% 84%, rgba(140, 0, 24, 0.34), transparent 38%),
+      radial-gradient(circle at 50% 50%, transparent 42%, rgba(12, 0, 2, 0.78) 100%),
+      linear-gradient(115deg, transparent 0 46.5%, rgba(255, 28, 56, 0.11) 46.8% 47.4%, transparent 47.7%);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050609;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 20px;
+  }
+}
+
+.hero-mask-desktop {
+  mask-image: linear-gradient(90deg, transparent, black 38%, black);
+}
+
+@media (max-width: 900px) {
+  .hero-mask-desktop {
+    mask-image: linear-gradient(180deg, transparent, black 40%, black);
+  }
+}
+
+.bankai-aura-pulse {
+  animation: bankaiPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes bankaiPulse {
+  0%, 100% {
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(255, 24, 52, 0);
+  }
+  50% {
+    box-shadow: 0 30px 110px rgba(0, 0, 0, 0.65), 0 0 46px rgba(255, 24, 52, 0.16);
+  }
+}
+
+@keyframes load {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bankaiFlash {
+  0% {
+    background: rgba(255, 20, 48, 0.42);
+    opacity: 1;
+  }
+  18% {
+    background: rgba(8, 0, 2, 0.92);
+    opacity: 1;
+  }
+  72% {
+    background: rgba(14, 0, 4, 0.62);
+    opacity: 1;
+  }
+  100% {
+    background: rgba(14, 0, 4, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bankaiRing {
+  0% {
+    transform: scale(0.18);
+    opacity: 1;
+    border-width: 5px;
+  }
+  100% {
+    transform: scale(8.5);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+@keyframes bankaiSlash {
+  0% {
+    transform: rotate(-18deg) scaleX(0.05) scaleY(3.4);
+    opacity: 0;
+  }
+  16% {
+    transform: rotate(-18deg) scaleX(1.1) scaleY(2.2);
+    opacity: 1;
+  }
+  55% {
+    transform: rotate(-18deg) scaleX(1.05) scaleY(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(-18deg) scaleX(1.2) scaleY(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bankaiSlashSecondary {
+  0% {
+    transform: rotate(11deg) scaleX(0.05) scaleY(2.2);
+    opacity: 0;
+  }
+  20% {
+    transform: rotate(11deg) scaleX(1.05) scaleY(1.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(11deg) scaleX(1.18) scaleY(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bankaiStamp {
+  0% {
+    transform: scale(1.7);
+    opacity: 0;
+    filter: blur(8px);
+  }
+  16% {
+    transform: scale(0.96);
+    opacity: 1;
+    filter: blur(0);
+  }
+  24% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  74% {
+    transform: scale(1.04);
+    opacity: 0.96;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+@keyframes bankaiShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(-7px, 4px, 0);
+  }
+  26% {
+    transform: translate3d(8px, -5px, 0);
+  }
+  42% {
+    transform: translate3d(-6px, -3px, 0);
+  }
+  58% {
+    transform: translate3d(5px, 4px, 0);
+  }
+  74% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes sealFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
